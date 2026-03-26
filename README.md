@@ -1,3 +1,3 @@
 Integrantes:
-Calixto Mamani
+Calixto Mamani Quispe
 Arnodl Guery Rodriguez Torrico
