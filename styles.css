@@ -1,0 +1,30 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+#cuadricula {
+    display: grid;
+    grid-template-columns: repeat(10, 40px);
+    grid-template-rows: repeat(10, 40px);
+    gap: 5px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.celda {
+    width: 40px;
+    height: 40px;
+    background-color: lightgray;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.2s;
+}
+
+.celda:hover {
+    opacity: 0.8;
+}
+
+.pintada {
+    background-color: steelblue;
+}
