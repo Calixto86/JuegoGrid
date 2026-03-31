@@ -48,16 +48,48 @@ function manejarClick(e) {
     pintarCelda(fila + 1, columna + 1); //diagonal positivca negativa
 
     actualizarEstado();
+    
+    if (typeof guardarDesdeHTML === "function") {
+        guardarDesdeHTML();
+    }
 }
 
 function actualizarEstado() {
     const pintadas = document.querySelectorAll(".pintada").length;
-    textoEstado.textContent = `Celdas pintadas: ${pintadas} / 100`;
+     textoEstado.textContent = `Celdas pintadas: ${pintadas} / ${TAMANIO * TAMANIO}`;
 
     if (pintadas === TAMANIO * TAMANIO) {
-        alert("¡Ganaste!");
+        setTimeout(() => {
+            alert("¡Ganaste!");
+        }, 100);
     }
 }
 
+function obtenerEstadoActual() {
+    const celdasPintadas = [];
 
-crearCuadricula();
+    for (let fila = 0; fila < TAMANIO; fila++) {
+        for (let columna = 0; columna < TAMANIO; columna++) {
+            if (celdas[fila][columna].classList.contains("pintada")) {
+                celdasPintadas.push({ fila, columna });
+            }
+        }
+    }
+    return {
+        tamanio: TAMANIO,
+        celdasPintadas: celdasPintadas
+    };
+}
+
+function reiniciarTableroVisual() {
+    for (let fila = 0; fila < TAMANIO; fila++) {
+        for (let columna = 0; columna < TAMANIO; columna++) {
+            celdas[fila][columna].classList.remove("pintada");
+        }
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    crearCuadricula();
+    actualizarEstado();
+});

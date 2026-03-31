@@ -3,16 +3,96 @@
 <head>
     <meta charset="UTF-8">
     <title>Juego de Cuadrícula</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
     <h1>Juego de Cuadrícula 10x10</h1>
+    <div class="controles">
+        <button onclick="guardarDesdeHTML()">Guardar partida</button>
+        <button onclick="cargarDesdeHTML()">Cargar partida</button>
+        <button onclick="reiniciarDesdeHTML()">Reiniciar partida</button>
+    </div>
 
     <div id="cuadricula"></div>
 
     <p id="estado">Celdas pintadas: 0 / 100</p>
 
     <script src="eventos.js"></script>
+
+    <script>
+        const CLAVE_STORAGE = "estadoJuegoCuadricula";
+
+        function guardarDesdeHTML() {
+            if (typeof obtenerEstadoActual === "function") {
+                const estado = obtenerEstadoActual();
+                localStorage.setItem(CLAVE_STORAGE, JSON.stringify(estado));
+            }
+        }
+
+        function cargarDesdeHTML() {
+            const datos = localStorage.getItem(CLAVE_STORAGE);
+
+            if (!datos) {
+                alert("No hay partida guardada");
+                return;
+            }
+
+            const estado = JSON.parse(datos);
+
+            if (typeof reiniciarTableroVisual === "function") {
+                reiniciarTableroVisual();
+            }
+
+            if (typeof pintarCelda === "function") {
+                estado.celdasPintadas.forEach(celda => {
+                    pintarCelda(celda.fila, celda.columna);
+                });
+            }
+
+            if (typeof actualizarEstado === "function") {
+                actualizarEstado();
+            }
+        }
+
+        function reiniciarDesdeHTML() {
+            if (typeof reiniciarTableroVisual === "function") {
+                reiniciarTableroVisual();
+            }
+
+            localStorage.removeItem(CLAVE_STORAGE);
+
+            if (typeof actualizarEstado === "function") {
+                actualizarEstado();
+            }
+        }
+
+        window.addEventListener("load", function () {
+            const datos = localStorage.getItem(CLAVE_STORAGE);
+
+            if (datos) {
+                const estado = JSON.parse(datos);
+
+                if (typeof reiniciarTableroVisual === "function") {
+                    reiniciarTableroVisual();
+                }
+
+                if (typeof pintarCelda === "function") {
+                    estado.celdasPintadas.forEach(celda => {
+                        pintarCelda(celda.fila, celda.columna);
+                    });
+                }
+
+                if (typeof actualizarEstado === "function") {
+                    actualizarEstado();
+                }
+            }
+        });
+
+        window.addEventListener("beforeunload", function () {
+            guardarDesdeHTML();
+        });
+    </script>
 </body>
 </html>
